@@ -1,0 +1,45 @@
+name: Publish Bedroom Soul
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bedroom-soul-pages
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check public site
+        run: |
+          test -s site/index.html
+          test -s site/read.html
+          test -s site/assets/share.jpg
+          test -s site/sw.js
+          node --check site/sw.js
+          for file in site/assets/*.js; do node --check "$file"; done
+          if find site ! -type d ! -regex '.*\.\(html\|css\|js\|webmanifest\|xml\|webp\|jpg\|svg\|png\|ttf\|wav\|txt\)' | grep .; then exit 1; fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/
+  deploy:
+    needs: bundle
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
+
