@@ -529,3 +529,25 @@ th,td{padding:10px}.refs{gap:10px 14px}.refs b{width:100%}
 }
 @media(max-width:375px){.top .tools{padding:0 7px;gap:4px}.topactions .quiet{width:34px}.topactions{gap:0}#menu span{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.trackProgress{padding:12px 18px;background:#1f3b4e;color:#cce8e7;font-size:14px}
+.trackProgress button{margin-left:8px}
+.trackProgress:has(+ #stems[hidden]){display:none}
+@media screen and (max-width:950px){
+ #menu{min-width:40px;min-height:44px;justify-content:flex-start}
+ #openLab{min-height:40px;min-width:40px}
+ #sideclose{min-width:40px;min-height:40px}
+ #rail .brand span{font-size:23px}
+}
+@media(max-width:375px){
+ #rail .brand span{font-size:21px}
+ #rail .brand{gap:7px}
+ #rail .brand img{width:31px}
+ .top .tools{padding:0 8px}
+ .topactions .quiet{width:36px}
+}
+@media(max-width:340px){
+ #rail .brand span{font-size:19px}
+ #rail .brand img{width:27px}
+ #menu{min-width:31px}
+}
+

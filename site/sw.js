@@ -1,5 +1,5 @@
 // Only registered when a visitor requests an offline copy. Never caches user-selected files.
-const prefix='bedroom-soul-site-',version=prefix+'0f4a62fbd453cad';
+const prefix='bedroom-soul-site-',version=prefix+'6de7d274e592288';
 const files=[
   "assets/01_Drums.wav",
   "assets/02_Keys.wav",

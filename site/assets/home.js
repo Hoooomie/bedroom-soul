@@ -75,7 +75,10 @@ document.addEventListener('keydown',e=>{
 });
 $('offline').onclick=()=>$('install').showModal();
 $('dismiss').onclick=()=>$('install').close();
-$('install').onclick=e=>{if(e.target===$('install')&&!e.target.matches(':hover'))$('install').close()};
+$('install').onclick=e=>{
+ const el=$('install'),r=el.getBoundingClientRect();
+ if(e.target===el&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))el.close()
+};
 function page(){
  const key=location.hash.slice(1), views=all('[data-view]');
  const active=views.find(s=>s.dataset.view===key)||views[0];
@@ -91,7 +94,7 @@ function page(){
  window.scrollTo(0,0)
 }
 $('quick').onclick=()=>{location.hash='courses';page();$('searchCourse').focus({preventScroll:true})};
-window.addEventListener('hashchange',()=>{page();if(document.activeElement!==$('searchCourse'))$('main').focus({preventScroll:true})});
+window.addEventListener('hashchange',()=>{if(location.hash==='#main')return;page();if(document.activeElement!==$('searchCourse'))$('main').focus({preventScroll:true})});
 
 // Pair two original arrangements on one audio clock. 24 seconds, 8 measures, 80 bpm.
 let ctx,samples,src,amp,raf,loading=false,started=0,offset=0,side=0,playing=false,job=0;
@@ -105,10 +108,17 @@ function graph(){
 function paint(){
  const t=now();
  $('soFar').setAttribute('width',30*t);
- $('elapsed').textContent=time(t);pos.value=t;pos.setAttribute('aria-valuetext',time(t)+' / 0:24');
- if(!loading)label.textContent=t===0&&!playing?'练习曲试听　80 BPM':(side===0?'鼓、琴、贝斯':t<6||t>=21?'电钢琴独奏':t<12?'琴与贝斯':'鼓、琴、贝斯')+'　'+Math.min(8,Math.floor(t/3)+1)+'/8';
+ pos.value=t;
+ if($('elapsed').textContent!==time(t)||!pos.hasAttribute('aria-valuetext')){
+  $('elapsed').textContent=time(t);pos.setAttribute('aria-valuetext',time(t)+' / 0:24')
+ }
+ if(!loading){
+ const info=t===0&&!playing?'练习曲试听　80 BPM':(side===0?'鼓、琴、贝斯':t<6||t>=21?'电钢琴独奏':t<12?'琴与贝斯':'鼓、琴、贝斯')+'　'+Math.min(8,Math.floor(t/3)+1)+'/8';
+ if(label.textContent!==info)label.textContent=info
+ }
  listen.classList.toggle('playing',playing);listen.classList.toggle('loading',loading);
- listen.title=loading?'取消加载':playing?'暂停练习曲':'播放练习曲';listen.setAttribute('aria-label',listen.title)
+ const name=loading?'取消加载':playing?'暂停练习曲':'播放练习曲';
+ if(listen.title!==name){listen.title=name;listen.setAttribute('aria-label',name)}
 }
 function tick(){
  paint();if(!playing)return;
@@ -156,7 +166,7 @@ async function play(){
    })
   }
   if(job===turn)start()
- }catch{if(turn===job){pause();label.textContent='未能播放，点此重试';listen.title='重试试听'}}
+ }catch{if(turn===job){pause();label.textContent='请按播放键重试';listen.title='重试试听';listen.setAttribute('aria-label',listen.title)}}
 }
 pos.oninput=()=>{offset=+pos.value;if(playing&&offset<24)start();else if(playing){pause();offset=24}paint()};
 listen.onclick=play;

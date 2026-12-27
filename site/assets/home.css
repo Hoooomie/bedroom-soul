@@ -194,7 +194,7 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 @media(max-width:680px){
  .siteHead .wrap{height:62px;gap:6px}
  .brand{font-size:21px;gap:7px}.brand img{width:31px;height:31px}
- .actions{gap:0;margin-right:-8px}.actions button,.actions #offline{width:37px;height:42px}
+ .actions{gap:0;margin-right:0}.actions button,.actions #offline{width:37px;height:42px}
  .scene{background:#0a1724}
  .scene picture{height:clamp(242px,65vw,340px)}
  .scene picture img{object-position:93% 45%}
@@ -265,4 +265,3 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 }
 @media(max-width:345px){.brand{font-size:18px}.brand img{width:24px}.siteHead .wrap{width:94%}.song small{font-size:10px}.versions button{padding-inline:5px}.intro .cta a{padding-inline:12px}.trails h3 .icon{display:none}.trails img{aspect-ratio:1.33}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-

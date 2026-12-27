@@ -156,40 +156,46 @@ function positionPage(i){
  $('previous').style.visibility=i?'visible':'hidden';if(i===L.length-1)$('following').querySelector('span').textContent='回第一课'
 }
 const labFor={A1:0,M2:0,M3:0,M4:1,M6:1,M7:1,M11:3,M15:1,M17:1,V6:1,P1:2,P2:2,P3:2,F3:4,F5:3,R10:2,R11:0,L3:3};
-// Leave reading, synthesis and the rhythm pad independent of the WAV download.
-let wakeId=0;
+// Each instrument waits for the same three WAVs. A slow request in one panel
+// must not cancel the initialisation of another (e.g. the draft and mixer).
+const waiting=new WeakMap();
+let currentLoad=0;
+function loadWaveforms(ready,fail){
+ if(D.audio){ready();return}
+ window.studioTracks().then(data=>{D.audio=data;ready()},fail)
+}
+function showRetry(note,retry){
+ note.textContent='三条分轨还没有载入。检查网络后再试。';
+ const btn=document.createElement('button');btn.textContent='重新载入';btn.className='soft';btn.onclick=retry;note.append(btn)
+}
 function needTracks(section,onReady=()=>{}){
- const notice=$('waitTracks'),turn=++wakeId;
- if(D.audio){section.inert=false;notice.hidden=true;onReady();return}
- section.inert=true;
- section.before(notice);notice.hidden=false;notice.textContent='正在载入鼓、电钢琴和贝斯…';
- window.studioTracks().then(arr=>{
-   D.audio=arr;
-   section.inert=false;
-   if(turn===wakeId){notice.hidden=true;onReady()}
- },()=>{
-   if(turn!==wakeId)return;
-   notice.textContent='三条分轨还没有载入。检查网络后再试。';
-   const btn=document.createElement('button');btn.textContent='重新载入';btn.className='soft';btn.onclick=()=>needTracks(section,onReady);notice.append(btn)
- })
+ if(waiting.has(section))return;
+ if(D.audio){section.inert=false;onReady();return}
+ let notice=document.createElement('div');notice.setAttribute('role','status');notice.className='trackProgress';
+ section.before(notice);section.inert=true;
+ function attempt(){
+   waiting.set(section,notice);
+   notice.textContent='正在载入鼓、电钢琴和贝斯…';
+   loadWaveforms(()=>{
+    section.inert=false;notice.remove();waiting.delete(section);onReady()
+   },()=>{showRetry(notice,attempt)})
+ }
+ attempt()
 }
 function selectExtra(id,deck){
- ++wakeId;
- const notice=$('waitTracks');notice.hidden=true;
+ const notice=$('waitTracks'),turn=++currentLoad;
+ notice.hidden=true;
  if(id==='P7')needTracks($('compareDemo'));
- else if(Object.hasOwn(fxPages,id)||Object.hasOwn(mixLessons,id)){
+ else if(Object.prototype.hasOwnProperty.call(fxPages,id)||Object.prototype.hasOwnProperty.call(mixLessons,id)){
     if(!D.audio){
       deck.after(notice);notice.hidden=false;notice.textContent='正在准备两小节练习所需的分轨…';
-      const turn=wakeId;
-      window.studioTracks().then(arr=>{
-       D.audio=arr;
-       if(current===id&&turn===wakeId){notice.hidden=true;showPlan(id,deck)}
-      },()=>{if(current===id&&turn===wakeId){notice.innerHTML='声音加载失败。<button class="soft">点此重试</button>';notice.querySelector('button').onclick=()=>selectExtra(id,deck)}})
+      loadWaveforms(()=>{
+       if(current===id&&turn===currentLoad){notice.hidden=true;showPlan(id,deck)}
+      },()=>{if(current===id&&turn===currentLoad)showRetry(notice,()=>selectExtra(id,deck))})
     }else showPlan(id,deck)
  }else if(id==='A2'&&$('draftWrap').open&&!draftBacking)needTracks($('vocalDraft'),()=>draftSelect(draftArrangement));
  else showPlan(id,deck)
 }
-
 
 function showPage(id){
  if(!ids.includes(id))id='A1';
@@ -1375,7 +1381,7 @@ function initDraft(){
   '<p class="micro">这两份都是 24 秒、44.1 kHz、16 位单声道。小样含伴奏与调好音量的人声。对齐人声保留原电平和新位置。底部音量只调试听。</p><details class="fxHelp"><summary>接着到软件里剪，应该用哪两份？</summary><p>选同版的 24 秒纯伴奏 Backing 和对齐人声 Lead-Aligned，放两条音频轨，都从第 1 小节第 1 拍开始，保留开头静音。My-Demo 用来试听，Count-In 用来跟唱，别再叠进去。</p><p>想拆开鼓、琴、贝斯，就用三条原始 WAV 替代 Backing。它们直接合起来是 A 版。做 B 版时另存工程，琴保留八小节，贝斯只留第 3 至 7 小节，鼓只留第 5 至 7 小节。见 <a href="#P8">P8</a>。</p></details><p class="draftExtras">导入步骤　<a href="#B3">BandLab 网页</a>　<a href="#B8">手机</a>　<a href="#S3">Sonar</a></p></div>');
   const wrapper=document.createElement('details');wrapper.id='draftWrap';el.replaceWith(wrapper);
   wrapper.innerHTML='<summary><span>用自己的录音做一版 24 秒小样</span><small>无需账号 · 展开练习</small></summary>';wrapper.append(el);
-  wrapper.ontoggle=()=>{if(wrapper.open&&!draftBacking)needTracks($('vocalDraft'),()=>{if(wrapper.open)draftSelect(draftArrangement)});if(!wrapper.open&&mode==='vocalDraft')stopAll()};
+  wrapper.ontoggle=()=>{if(wrapper.open&&!draftBacking)needTracks($('vocalDraft'),()=>{if(!draftBacking)draftSelect(draftArrangement)});if(!wrapper.open&&mode==='vocalDraft')stopAll()};
   $('draftOpen').onclick=()=>$('draftFile').click();
   $('draftFile').onchange=()=>{let f=$('draftFile').files[0];$('draftFile').value='';if(f)draftLoad(f)};
   $('draftClear').onclick=()=>{draftSerial++;$('draftError').textContent='';setTake(null)};
