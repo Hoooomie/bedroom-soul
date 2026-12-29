@@ -1,1 +1,158 @@
-@font-face{font-family:Studio;src:url("BricolageGrotesque-Bold.ttf") format("truetype");font-display:swap}@font-face{font-family:Counter;src:url("DMMono-Regular.ttf") format("truetype");font-display:swap}
+/* Hallmark · checked: 2026-12-29 · genre: atmospheric (inferred)
+ * Bedroom Soul · shared palette and controls
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, navigation and controls competed with the painting, now the lamp and playhead share a single line of light */
+/* Hallmark · finish-review: subagent · 3 findings · 3 resolved · gap: none */
+:root {
+ --font-body: Studio, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+ --font-copy: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+ --font-number: var(--font-copy);
+ --font-mark: Studio, var(--font-copy);
+ --night: #090f16;
+ --lamp-ink: #1d1309;
+ --color-accent-ink: var(--lamp-ink);
+ --lamp: #f4c780;
+ --light: #ffe2ae;
+ --parchment: #fff0cf;
+ --warm-white: #faf4e7;
+ --frost: #e0e7eb;
+ --mist: #bccad2;
+ --blue-grey: #92a6b2;
+ --horizon: #586c77;
+ --falling-water: #badbe7;
+ --sea-glass: #96d6c5;
+ --foam: #c1eae0;
+ --clay: #f1a08b;
+ --rust: #a34429;
+ --cocoa: #5c3a1b;
+ --stone: #263641;
+ --glass: #192b38;
+ --vinyl: #101c27;
+ --navy: #102033;
+ --on-dark: #e5eff0;
+ --gold: var(--lamp);
+ --hint: var(--sea-glass);
+ --ease-out: cubic-bezier(.17,.95,.28,1);
+ --ease-in-out: cubic-bezier(.56,.02,.31,1);
+ --dur-micro: 130ms;
+ --dur-short: 230ms;
+ --dur-long: 420ms;
+ --head-height: 76px;
+ --limit: 1240px;
+ --gutter: clamp(20px,7vw,116px);
+ --room-side: 53%;
+ --room-v: 50%;
+ --track-rest: #6b8391;
+ --track-lit: #ffda99;
+ --halo: #ffc54b91;
+ --notebook: #ffcc773f;
+ --stage-start: #070d14fa;
+ --stage-mid: #0710198c;
+ --night-ink: #f1f3ed;
+ --stage-end: #08121b00;
+ --title-shadow: #07121b9e;
+ --silhouette: #0a10181f;
+ --rim: #e2ebf130;
+ --thin-light: #e7ebee70;
+ --shadow: #040a107a;
+ --scrim: #030910c9;
+ --glass-dark: #111d27ee;
+ --well-shadow: #03080f55;
+ --soft-black: #081116;
+ --line-light: #c4d0cf;
+ --day-edge: #737f81;
+ --day-page: #f7f6ef;
+ --day-ink: #142735;
+ --day-mid: #425965;
+ --day-focus: #805119;
+ --lake: #175e5d;
+ --day-well: #e9efeb;
+ --day-raised: #d8e5e1;
+ --day-bright: #fdfdf8;
+ --day-accent: #82511c;
+ --dusk: #222f38;
+ --warning: #fff0cc;
+ --cloud: #d1e0e5;
+ --soft: var(--mist);
+ --ink: var(--warm-white);
+ --ink2: var(--mist);
+ --page: var(--night);
+ --line: #29363e;
+ --edge: var(--line);
+ --well: var(--vinyl);
+ --deep: var(--glass);
+ --hover: #213442;
+ --accent: var(--lamp);
+ --moss: var(--sea-glass);
+ --focus: var(--light);
+ --field: #748995;
+ --transport-ink: var(--lamp);
+ --wash: #0d171f;
+ --plate: #111d26;
+ --rail: #0c151f;
+ --cream: #382e21;
+ --surface: #14232e;
+ --reflection: #364f60;
+ --inactive: #9db3c0;
+ --soft-end: #09101b00;
+ --iron: #263e4c;
+ --chip: #203342;
+ --deep-gold: #805622;
+ --rail-line: #293948;
+ --note: #26221c;
+ --note-text: #f0ddba;
+ --control-light: #8da3b0;
+ --hero-text: #eeeae3;
+ --signal: #49867e;
+ --meter: #8edbc5;
+ --selection: #e9c488;
+ --selected-ink: #171f26;
+ --booklight: #142739;
+ --day-rail: #132534;
+ color-scheme:dark;
+}
+:root[data-theme="light"]{
+ color-scheme:light;
+ --page:var(--day-page);
+ --well:var(--day-well);
+ --plate:var(--day-bright);
+ --wash:var(--day-well);
+ --ink:var(--day-ink);
+ --ink2:var(--day-mid);
+ --soft:var(--day-mid);
+ --line:var(--line-light);
+ --edge:var(--line);
+ --field:var(--day-edge);
+ --hover:var(--day-raised);
+ --deep:var(--day-raised);
+ --moss:var(--lake);
+ --accent:var(--day-accent);
+ --focus:var(--day-focus);
+ --track-rest:var(--day-edge);
+ --track-lit:var(--day-accent);
+ --transport-ink:var(--day-accent);
+ --rail:var(--day-rail);
+ --cream:var(--warning);
+ --note:var(--warning);
+ --note-text:var(--cocoa);
+ --signal:var(--lake);
+}
+html,body{overflow-x:clip}
+html{scrollbar-color:var(--field) var(--page);caret-color:var(--accent)}
+::selection{background:var(--selection);color:var(--selected-ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+button:enabled:active,a:active{opacity:.8}
+button:disabled{opacity:.55;cursor:not-allowed}
+h1,h2,h3,h4{min-width:0;overflow-wrap:break-word;text-wrap:balance}
+p{ text-wrap:pretty }
+.skip{position:fixed;top:-16rem;left:16px;z-index:70;color:var(--ink);background:var(--well);padding:12px 20px}
+.skip:focus{top:12px}
+#librows cite{font-style:normal}
+#librows .sourceName{font-size:17px}
+#librows .sourceName:after{content:"";display:inline-block;width:.65em;height:.65em;border:1px solid currentColor;border-left:0;border-bottom:0;margin:0 .16em 0 .52em;background:linear-gradient(135deg,transparent 45%,currentColor 46% 55%,transparent 56%)}
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
+
+@font-face{font-family:Studio;src:url("BricolageGrotesque-Bold.ttf") format("truetype");font-display:swap}

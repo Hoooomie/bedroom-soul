@@ -90,10 +90,13 @@ function exportNotes(){
 }
 function visuals(){
  all('figure.diag').forEach(f=>{
-   f.setAttribute('role','button');f.tabIndex=0;
-   f.insertAdjacentHTML('beforeend','<span class="zoomtip">'+icon('zoom')+'放大看图</span>');
+   const zoom=document.createElement('button');
+   zoom.className='zoomtip';zoom.type='button';
+   zoom.setAttribute('aria-haspopup','dialog');
+   zoom.setAttribute('aria-label','放大看图，'+f.getAttribute('aria-label'));
+   zoom.innerHTML=icon('zoom')+'放大看图';f.append(zoom);
    const show=()=>{let dlg=$('zoom'),large=$('largeview');large.replaceChildren(f.querySelector('svg').cloneNode(true));dlg.querySelector('p').textContent=f.getAttribute('aria-label')+'　窄屏可左右滑动。';dlg.showModal();large.scrollLeft=0};
-   f.onclick=show;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}}
+   f.onclick=()=>{zoom.focus({preventScroll:true});show()}
  });
  $('unzoom').onclick=()=>$('zoom').close();
  $('zoom').addEventListener('click',e=>{if(e.target.id==='zoom'&&e.clientX<$('zoom').getBoundingClientRect().left)$('zoom').close()});
@@ -220,7 +223,7 @@ function route(id){
  showPage(id)
 }
 function library(){
- const dlg=$('library'),rows=all('#librows li'),terms=rows.map(li=>norm(li.textContent+' '+all('.jlink',li).map(a=>a.title).join(' '))),buttons=all('[data-topic]');
+ const dlg=$('library'),rows=all('#librows li'),terms=rows.map(li=>norm(li.textContent+' '+all('.jlink,cite[title]',li).map(a=>a.title).join(' '))),buttons=all('[data-topic]');
  let selected='全部';
  function draw(){
   let q=norm($('libsearch').value),cnt=0;
