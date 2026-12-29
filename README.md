@@ -58,4 +58,4 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site
 
 本站是独立教学项目，与所提及的音乐人及软件厂商无隶属关系。Daniel Caesar 的作品用于导听和分析，原曲请通过课程中的原平台链接收听。站内练习使用独立编写的《灯还亮着》，不含商业歌曲录音。
 
-情境插画使用 ImageGen 生成，软件操作图按功能重绘。字体许可见 [Bricolage Grotesque](site/assets/BricolageGrotesque-OFL.txt) 和 [DM Mono](site/assets/DMMono-OFL.txt)。更多信息见[关于与隐私](https://hoooomie.github.io/bedroom-soul/#about)。
+情境插画使用 ImageGen 生成，软件操作图按功能重绘。英文优先使用设备上的 Comic Sans MS，未安装时使用 [Comic Neue](site/assets/ComicNeue-OFL.txt)。题字使用[志莽行书](site/assets/ZhiMangXing-OFL.txt)，练习台的等宽数字使用 [DM Mono](site/assets/DMMono-OFL.txt)。更多信息见[关于与隐私](https://hoooomie.github.io/bedroom-soul/#about)。

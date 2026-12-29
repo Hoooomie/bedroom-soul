@@ -4,10 +4,12 @@
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, navigation and controls competed with the painting, now the lamp and playhead share a single line of light */
 /* Hallmark · finish-review: subagent · 3 findings · 3 resolved · gap: none */
 :root {
- --font-body: Studio, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
- --font-copy: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+ /* Prefer the reader's installed Comic Sans. Only the open family is served. */
+ --font-english: "Comic Sans MS", "Comic Sans", "Comic Neue";
+ --font-body: var(--font-english), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+ --font-copy: var(--font-body);
  --font-number: var(--font-copy);
- --font-mark: Studio, var(--font-copy);
+ --font-mark: var(--font-copy);
  --night: #090f16;
  --lamp-ink: #1d1309;
  --color-accent-ink: var(--lamp-ink);
@@ -155,4 +157,15 @@ p{ text-wrap:pretty }
 }
 
 
-@font-face{font-family:Studio;src:url("BricolageGrotesque-Bold.ttf") format("truetype");font-display:swap}
+@font-face{
+ font-family:"Comic Neue";
+ src:url("ComicNeue-Regular.ttf") format("truetype");
+ font-weight:400;
+ font-display:swap;
+}
+@font-face{
+ font-family:"Comic Neue";
+ src:url("ComicNeue-Bold.ttf") format("truetype");
+ font-weight:700;
+ font-display:swap;
+}

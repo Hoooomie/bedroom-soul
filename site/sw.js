@@ -1,5 +1,5 @@
 // Only registered when a visitor requests an offline copy. Never caches user-selected files.
-const prefix='bedroom-soul-site-',version=prefix+'5ff3ac9aa21aaee';
+const prefix='bedroom-soul-site-',version=prefix+'54bb43ea82a5e7a';
 const files=[
   "assets/01_Drums.wav",
   "assets/02_Keys.wav",
@@ -16,8 +16,10 @@ const files=[
   "assets/artR9.webp",
   "assets/artV2.webp",
   "assets/artX5.webp",
-  "assets/BricolageGrotesque-Bold.ttf",
   "assets/BricolageGrotesque-OFL.txt",
+  "assets/ComicNeue-Regular.ttf",
+  "assets/ComicNeue-Bold.ttf",
+  "assets/ComicNeue-OFL.txt",
   "assets/common.js",
   "assets/DMMono-OFL.txt",
   "assets/DMMono-Regular.ttf",

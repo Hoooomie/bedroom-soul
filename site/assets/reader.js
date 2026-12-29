@@ -143,12 +143,17 @@ function filterNav(){
 }
 function alignNav(){
  let a=nav[ids.indexOf(current)];if(!a||a.hidden)return;
- let n=$('chapters'),r=a.getBoundingClientRect(),box=n.getBoundingClientRect();if(r.bottom>box.bottom||r.top<box.top)n.scrollTop+=r.top-box.top-box.height/3;
+ const n=$('chapters'),r=a.getBoundingClientRect(),box=n.getBoundingClientRect();
+ if(!r.height||!box.height)return;
+ const edge=parseFloat(getComputedStyle(n).scrollPaddingBlockStart)||0;
+ if(r.bottom>box.bottom-edge||r.top<box.top+edge)n.scrollTop+=r.top-box.top-box.height/3;
 }
 function openSide(show){
+ const returnFocus=!show&&document.body.classList.contains('open')&&innerWidth<=950;
  document.body.classList.toggle('open',show);$('scrim').hidden=!show;$('menu').setAttribute('aria-expanded',String(show));
  $('stage').inert=show;
  if(show){alignNav();$('sideclose').focus({preventScroll:true})}
+ else if(returnFocus)$('menu').focus({preventScroll:true});
 }
 function size(){let s=state.size%3;document.body.style.setProperty('--s',(window.innerWidth>720?18:17)+[0,2,4][s]+'px');$('fontup').textContent=['Aa','A+','A++'][s]}
 function positionPage(i){
@@ -1658,4 +1663,3 @@ function initMix(){
 
 initAll()
 })()
-
